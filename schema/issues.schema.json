@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Romanian TEZAUR government bond issues",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "last_update",
+    "country",
+    "issuer",
+    "program",
+    "workbook_url",
+    "count",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of this schema. It changes when a field is removed, renamed or gets a different meaning."
+    },
+    "last_update": {
+      "type": "string",
+      "description": "UTC time of the collection that last changed the data, ISO 8601.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "country": {
+      "const": "RO"
+    },
+    "issuer": {
+      "const": "Ministry of Finance of Romania"
+    },
+    "program": {
+      "const": "tezaur"
+    },
+    "workbook_url": {
+      "type": "string",
+      "description": "Ministry workbook with the amounts.",
+      "pattern": "^https?://"
+    },
+    "count": {
+      "type": "integer",
+      "description": "Number of records.",
+      "minimum": 1
+    },
+    "records": {
+      "type": "array",
+      "description": "One record for each issue.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "currency",
+          "rate_percent",
+          "term_years",
+          "offer_month",
+          "subscription_start",
+          "subscription_end",
+          "issue_date",
+          "maturity_date",
+          "amount_subscribed",
+          "subscriptions",
+          "terms_available",
+          "payments",
+          "workbook_rows",
+          "documents",
+          "source_disagreements",
+          "source_errors"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Issue code of the Ministry, unique.",
+            "pattern": "^\\d{4}$"
+          },
+          "currency": {
+            "enum": [
+              "RON"
+            ],
+            "description": "Currency of the issue."
+          },
+          "rate_percent": {
+            "type": "number",
+            "description": "Fixed annual interest rate in percent. 6.5 means 6.5% a year.",
+            "exclusiveMinimum": 0,
+            "maximum": 30
+          },
+          "term_years": {
+            "type": "integer",
+            "description": "Term in years.",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "offer_month": {
+            "type": "string",
+            "description": "Month of the offer, YYYY-MM.",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "subscription_start": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "First day of the subscription period.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "subscription_end": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Last day of the subscription period.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "issue_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Issue date.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "maturity_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Maturity date.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "amount_subscribed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Amount sold, in the currency of the issue. Null until the Ministry publishes it.",
+            "minimum": 0
+          },
+          "subscriptions": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Number of subscriptions. Null until the Ministry publishes it.",
+            "minimum": 0
+          },
+          "terms_available": {
+            "type": "boolean",
+            "description": "False when the Ministry published only the workbook row, and no dates."
+          },
+          "payments": {
+            "type": "array",
+            "description": "Payment schedule: each coupon and the principal, in date order.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "number",
+                "payment_date",
+                "period_from",
+                "period_to"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "coupon",
+                    "principal"
+                  ],
+                  "description": "coupon = interest, principal = repayment of the nominal value."
+                },
+                "number": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Number of the coupon, from 1. Null for the principal.",
+                  "minimum": 1
+                },
+                "payment_date": {
+                  "type": "string",
+                  "description": "Payment date from the Ministry documents.",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "period_from": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "First day of the interest period.",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "period_to": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Last day of the interest period.",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                }
+              }
+            }
+          },
+          "workbook_rows": {
+            "type": "array",
+            "description": "The rows of the Ministry workbook for this issue.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "offer_month",
+                "rate_percent",
+                "term_years",
+                "amount_subscribed",
+                "subscriptions"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "Code as the workbook prints it. It can be wrong."
+                },
+                "offer_month": {
+                  "type": "string",
+                  "description": "Month in the workbook.",
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "rate_percent": {
+                  "type": "number",
+                  "description": "Rate in the workbook."
+                },
+                "term_years": {
+                  "type": "integer",
+                  "description": "Term in the workbook."
+                },
+                "amount_subscribed": {
+                  "type": "integer",
+                  "description": "Amount sold."
+                },
+                "subscriptions": {
+                  "type": "integer",
+                  "description": "Number of subscriptions."
+                }
+              }
+            }
+          },
+          "documents": {
+            "type": "array",
+            "description": "Ministry documents with the terms.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "title",
+                "order_number",
+                "order_year",
+                "url"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "description": "Kind of document, for example final_terms, prospectus or payment_dates."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Title from the Ministry, in Romanian."
+                },
+                "order_number": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Number of the ministerial order."
+                },
+                "order_year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Year of the ministerial order."
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Document on the site of the Ministry.",
+                  "pattern": "^https?://"
+                }
+              }
+            }
+          },
+          "source_disagreements": {
+            "type": "array",
+            "description": "Values that differ between two Ministry documents.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field",
+                "used",
+                "other",
+                "other_url"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field with different values."
+                },
+                "used": {
+                  "type": [
+                    "string",
+                    "array"
+                  ],
+                  "description": "Value in this dataset."
+                },
+                "other": {
+                  "type": [
+                    "string",
+                    "array"
+                  ],
+                  "description": "Value in the other document."
+                },
+                "other_url": {
+                  "type": "string",
+                  "description": "The other document.",
+                  "pattern": "^https?://"
+                }
+              }
+            }
+          },
+          "source_errors": {
+            "type": "array",
+            "description": "Known errors in the Ministry documents.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "problem",
+                "reason"
+              ],
+              "properties": {
+                "problem": {
+                  "type": "string",
+                  "description": "Short name of the error."
+                },
+                "reason": {
+                  "type": "string",
+                  "description": "Explanation. MF is the Ministry of Finance."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

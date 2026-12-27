@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "last_update": "2026-12-26T21:33:51Z",
+  "program": "tezaur",
+  "records": {
+    "issues": 236,
+    "payments": 855
+  },
+  "latest_offer_month": "2026-12",
+  "files": {
+    "data/issues.json": {
+      "records": 236,
+      "bytes": 564396,
+      "sha256": "5f46ba99ad8da8f543ae1f2ee810b7e6f72b820c5763de4f32c4fb0234ce0e48"
+    }
+  }
+}

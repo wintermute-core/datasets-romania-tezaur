@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Last update of the TEZAUR issues",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "last_update",
+    "program",
+    "records",
+    "latest_offer_month",
+    "files"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of this schema. It changes when a field is removed, renamed or gets a different meaning."
+    },
+    "last_update": {
+      "type": "string",
+      "description": "UTC time of the collection that last changed the data, ISO 8601.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "program": {
+      "const": "tezaur"
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issues",
+        "payments"
+      ],
+      "properties": {
+        "issues": {
+          "type": "integer",
+          "description": "Number of issues.",
+          "minimum": 1
+        },
+        "payments": {
+          "type": "integer",
+          "description": "Number of payments.",
+          "minimum": 1
+        }
+      }
+    },
+    "latest_offer_month": {
+      "type": "string",
+      "description": "Newest offer in the data.",
+      "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "records",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "records": {
+            "type": "integer",
+            "description": "Number of records.",
+            "minimum": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "description": "File size.",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "description": "SHA-256 of the file.",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}
