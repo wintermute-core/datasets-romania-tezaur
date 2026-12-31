@@ -155,11 +155,11 @@ All dates have the format `YYYY-MM-DD`.
 The data comes from the public documents of the [Ministry of Finance](https://mfinante.gov.ro). Software reads them, and some scanned documents were transcribed.
 Errors are possible. This is not an official source, an offer or financial advice. Confirm each value in `documents` before you use it.
 
-## License
+## Disclaimer
 
 This dataset is for information only. We do not guarantee anything: the data can be wrong, incomplete or out of date.
 You use it at your own risk.
 
 ## Contact
 
-Wintermute Core: [datasets@wintermutecore.com](mailto:datasets@wintermutecore.com)
+For questions, write to [datasets@wintermutecore.com](mailto:datasets@wintermutecore.com).
